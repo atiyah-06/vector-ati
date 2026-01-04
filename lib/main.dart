@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'view_models/home_view_model.dart';
+// Only ViewModel that needs Provider
+import '../view_models/home_view_model.dart';
+
+// Models (your "views")
+import '../Models/login_model.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,8 +16,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => HomeViewModel())],
+    return ChangeNotifierProvider(
+      create: (_) => HomeViewModel(),
       child: MaterialApp(
         title: 'Vector',
         debugShowCheckedModeBanner: false,
@@ -21,8 +25,10 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
         ),
-        home: const Scaffold(body: Center(child: Text('Vector'))),
+        // Starting page of your app
+        home: const LoginView(),
       ),
     );
   }
 }
+
